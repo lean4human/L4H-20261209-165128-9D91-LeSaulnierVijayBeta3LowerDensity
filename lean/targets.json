@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165128-9D91-LeSaulnierVijayBeta3LowerDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S$ be a subset of the positive integers and write\n\n$$\\underline d(S)=\\liminf_{n\\to\\infty}\\frac{|S\\cap[1,n]|}{n}$$\n\nfor its lower density, with $n$ ranging over positive integers. Call $S$ 3-free if it admits a permutation in which no three-term arithmetic progression appears as a subsequence. Is $\\underline d(S)\\le \\tfrac14$ for every 3-free set $S$?\n\nThe paper defines $\\beta(3)$ as the supremum of these lower densities. Theorem 3 gives $\\beta(3)\\ge \\tfrac14$, so the proposed upper bound is equivalent to the conjecture $\\beta(3)=\\tfrac14$.",
+          "title": "LeSaulnier–Vijay conjecture on the lower density β(3) of 3-free sets",
+          "value": "The conjecture asks whether one quarter is the sharp upper bound on the lower density of a 3-free set. The paper uses $\\alpha(3)+\\beta(3)<1$ as a sufficient condition to rule out a partition of the positive integers into two 3-free sets."
+        },
+        "zh": {
+          "statement": "设 $S$ 是正整数集的子集，其下密度为\n\n$$\\underline d(S)=\\liminf_{n\\to\\infty}\\frac{|S\\cap[1,n]|}{n}$$\n\n其中 $n$ 取正整数。若 $S$ 存在一种排列，使任何三项等差数列均不作为子序列出现，则称 $S$ 为 3-自由集。是否每个 3-自由集 $S$ 都满足 $\\underline d(S)\\le \\tfrac14$？\n\n原文以 $\\beta(3)$ 表示这些下密度的上确界。定理 3 已给出 $\\beta(3)\\ge \\tfrac14$，因此待判定的上界等价于猜想 $\\beta(3)=\\tfrac14$。",
+          "title": "LeSaulnier–Vijay 关于 3-自由集下密度 β(3) 的猜想",
+          "value": "该猜想问四分之一是否是 3-自由集下密度的最优上界。论文指出，若 $\\alpha(3)+\\beta(3)<1$，则正整数无法划分为两个 3-自由集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Timothy D. LeSaulnier",
+          "Sujith Vijay"
+        ],
+        "locator": "arXiv:1004.1740v1, p. 4, final paragraph before References, the β(3) = 1/4 conjunct. Page 3 defines β(3) and states Theorem 3. arXiv:1004.1740v1，第 4 页参考文献之前最后一段中的 β(3) = 1/4 子猜想。第 3 页定义 β(3) 并陈述定理 3。",
+        "path": "README.md",
+        "prior_credit": "LeSaulnier and Vijay prove the lower bound 1/4 for β(3) in Theorem 3 and conjecture equality on p. 4. The cited TrureTuring declaration refutes the conjecture with a 3-free set of lower density at least 4/15.",
+        "revision": "a8f42f28ec28997596e3afbc3a29994098e36581",
+        "sha256": "540e96a7ce2b2a398c073f8cf07ebb44571e4c3c4ede584e43a3d3c28a19d09b"
+      },
+      "state": "preparing",
+      "target_digest": "b01b1b46d4ace0047d4288ed9b637b84d83ab0ec159f403b0b2660771a1c132c"
+    }
+  }
 }
