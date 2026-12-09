@@ -24,6 +24,30 @@
           "value": "该猜想问四分之一是否是 3-自由集下密度的最优上界。论文指出，若 $\\alpha(3)+\\beta(3)<1$，则正整数无法划分为两个 3-自由集。"
         }
       },
+      "review": {
+        "boundary_cases": "Indexing from zero shifts the paper’s sequence by one position and preserves order. The term at n=0 has no effect at atTop. Finite sets have lower density zero, so the conjectured upper bound on finite cases is automatic.",
+        "correspondence": {
+          "conclusion": "Every eligible set has lower density at most 1/4, so the supremum of these densities is at most 1/4. Theorem 3 gives the matching inequality in the other direction.",
+          "correspondence": "The positivity condition is 0 ∉ T, the exact permutation and index test are ThreeFree T, and lowerDensity T is the real liminf of the ratios on Set.Icc 1 n. The target compares this density to 1/4.",
+          "definitions": "A set is 3-free if a permutation of it avoids every ordered three-term arithmetic progression as a subsequence. Its lower density is the limit inferior of the ratios of its inclusive positive prefix counts.",
+          "hypotheses": "The set lies in the positive integers. For an infinite set, the avoidance witness is a single injective natural-indexed enumeration with exact range that satisfies the disequality at all ordered triples of indices.",
+          "reviewer": "site-review-QP3jophtQNTPZPKgEecBnxHC5bSWbcMsPu2Tvfuyl4M",
+          "scope": "This is the β(3) conjunct of the final paragraph. The α(3) conjecture concerns upper density, and the two-set partition question concerns a simultaneous covering of the positive integers.",
+          "source_statement": "Theorem 3 and its preceding definitions on page 3 fix β(3). The final paragraph on page 4 conjectures β(3)=1/4 as one of two density equalities."
+        },
+        "dependencies": "The target uses Mathlib sets, natural cardinality of finite prefixes, real arithmetic and Filter.liminf. Theorem 3 is the source dependency for equivalence with the equality. The later TrureTuring refutation is cited separately.",
+        "domains": "The set and permutation values are natural numbers, with 0 excluded by the set hypothesis. The indices are natural numbers. Prefix counts are coerced to real numbers before division and the limit inferior.",
+        "evidence": {
+          "audit_sha256": "a5cd0c9f43f6a3fdbb7d2fcca6f34eae7851b420f2b4e1ad81798e7b0974c588",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6b05ca18bb2fcbbb33cae91beb0388d7059511c8d738b6be72708f16384edd9e"
+        },
+        "nonvacuity": "The infinite set in the proof of Theorem 3 has an avoiding permutation and lower density 1/4. It establishes that the condition is satisfiable and makes the quarter-density threshold substantive.",
+        "preparer": "site-publication-a8f42f28ec28997596e3afbc3a29994098e36581",
+        "reviewer": "site-review-QP3jophtQNTPZPKgEecBnxHC5bSWbcMsPu2Tvfuyl4M",
+        "source_sha256": "540e96a7ce2b2a398c073f8cf07ebb44571e4c3c4ede584e43a3d3c28a19d09b",
+        "target_digest": "b01b1b46d4ace0047d4288ed9b637b84d83ab0ec159f403b0b2660771a1c132c"
+      },
       "source": {
         "authors": [
           "Timothy D. LeSaulnier",
@@ -35,7 +59,7 @@
         "revision": "a8f42f28ec28997596e3afbc3a29994098e36581",
         "sha256": "540e96a7ce2b2a398c073f8cf07ebb44571e4c3c4ede584e43a3d3c28a19d09b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b01b1b46d4ace0047d4288ed9b637b84d83ab0ec159f403b0b2660771a1c132c"
     }
   }
