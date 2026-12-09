@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The value 1 remains eligible and is included at the left endpoint of every prefix when it belongs to the set.",
+      "clause": "positive_domain",
+      "conclusion": "The universal upper bound applies to every eligible positive set and retains the same real quarter threshold.",
+      "definitions": "Every natural number apart from zero is positive. Thus omitting zero from T represents precisely the ambient set stipulated on page 3.",
+      "dependencies": "The positivity translation uses only the elementary ordering of natural numbers and set membership.",
+      "hypotheses": "The first hypothesis is 0 ∉ T. The ThreeFree hypothesis further restricts the sets among these positive subsets.",
+      "nonvacuity": "The infinite example in Theorem 3 consists of blocks with positive endpoints and satisfies the positivity hypothesis.",
+      "quantifiers": "The universal quantifier ranges over all subsets of the naturals, and the first implication restricts it to positive sets.",
+      "scope_and_credit": "Page 3 restricts the densities to subsets of the positive integers. The Lean binder preserves the domain used by LeSaulnier and Vijay.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Starting with n≥1 or allowing the single initial n=0 term gives the same limit inferior along atTop.",
+      "clause": "lower_density",
+      "conclusion": "The measured quantity is the lower density. The limit inferior preserves the direction of the paper’s density extremum for β(3).",
+      "definitions": "Set.Icc 1 n includes both endpoints, ncard counts the finite intersection, and coercion makes the ratio real-valued.",
+      "dependencies": "Mathlib provides Set.Icc, ncard and Filter.liminf, with real division determined by the coercion of the prefix cardinality.",
+      "hypotheses": "The ambient positive-set condition and the existence of an avoiding permutation constrain the set for the upper bound. The ratio is defined for any T.",
+      "nonvacuity": "The proof of Theorem 3 exhibits an infinite 3-free set with lower density one quarter using these positive prefix ratios.",
+      "quantifiers": "The prefix ratio is indexed by natural n and the atTop filter considers every sufficiently large n, as in the limit inferior.",
+      "scope_and_credit": "Page 3 defines lower and upper densities separately. This clause is the lower-density definition used for β in the authors’ conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An injective sequence indexed by the naturals has infinite range. Finite admissible sets contribute only density zero to the bound.",
+      "clause": "enumeration",
+      "conclusion": "A qualifying infinite set has one permutation of the entire set that avoids the prohibited subsequences.",
+      "definitions": "Injectivity forbids repetition, and equality of the range with T makes the sequence exhaustive and prevents values outside the set.",
+      "dependencies": "Function.Injective and Set.range express the bijection from the natural indices onto the given set using standard Mathlib definitions.",
+      "hypotheses": "ThreeFree includes both injectivity and exact range before imposing the avoidance test. Positivity on T makes every enumeration value positive.",
+      "nonvacuity": "The concatenated enumeration of positive blocks in the proof of Theorem 3 is one admissible infinite permutation.",
+      "quantifiers": "For each set satisfying ThreeFree there exists one enumeration, which witnesses the avoidance condition simultaneously for every index triple.",
+      "scope_and_credit": "Exact range implements the permutation of S in the page 3 definition. It also matches the infinite sequence model in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The indices may have gaps and the values may decrease. Repeated values and a zero common difference are excluded by injectivity.",
+      "clause": "ordered_progression",
+      "conclusion": "Every ordered three-term subsequence fails the progression equation, which excludes increasing and decreasing progressions.",
+      "definitions": "The arithmetic progression equation says the two endpoints sum to twice the middle value in permutation order. The target requires its disequality.",
+      "dependencies": "Natural addition and multiplication express the arithmetic test without a signed difference, while still permitting either numerical order.",
+      "hypotheses": "The two strict inequalities select subsequences in order of appearance. Injectivity of π ensures pairwise distinct values at those indices.",
+      "nonvacuity": "The paper’s block permutation in Theorem 3 avoids all such triples and therefore provides a meaningful eligibility witness.",
+      "quantifiers": "With the permutation fixed, every natural-index triple is tested whenever the first index precedes the second and the second precedes the third.",
+      "scope_and_credit": "Page 3 specifies subsequences in the definition of 3-free. Page 2 explicitly uses a decreasing triple as an arithmetic progression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at density 1/4 is allowed. A finite set has density zero and hence meets the claimed upper bound.",
+      "clause": "universal_upper_bound",
+      "conclusion": "The registered positive proposition is a weak upper inequality, so one eligible set of lower density greater than a quarter refutes it.",
+      "definitions": "The compared quantity is lowerDensity T and the constant is the real number one quarter, determined by the type of the left-hand side.",
+      "dependencies": "The frozen Lean claim needs only the two local definitions and Mathlib. Theorem 3 supplies the lower inequality for interpreting the claim as an equality conjecture.",
+      "hypotheses": "The set excludes zero and has an injective, exhaustive permutation with the required avoidance. The hypothesis applies to the full set.",
+      "nonvacuity": "Theorem 3 reaches the threshold, and the cited later result supplies an eligible set beyond it for the negation of this proposition.",
+      "quantifiers": "Every set satisfying both preceding hypotheses must satisfy the bound. The existential enumeration stays inside the ThreeFree hypothesis.",
+      "scope_and_credit": "LeSaulnier and Vijay conjectured the quarter bound through their equality on page 4. The target fixes that direction for a possible proof or disproof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Eligible finite sets have density zero and the admissible infinite family already includes density one quarter. The extra finite cases cannot change the supremum.",
+      "clause": "supremum_and_theorem_3",
+      "conclusion": "If the Lean bound held, the supremum would be at most a quarter, yielding equality by Theorem 3. The conjectured equality itself bounds every eligible set.",
+      "definitions": "β(3) is the supremum of lower densities of 3-free subsets of the positive integers. The densities lie in the real interval from zero to one.",
+      "dependencies": "The correspondence uses the defining least-upper-bound property of the real supremum and the paper’s lower bound in Theorem 3.",
+      "hypotheses": "The paper supplies the opposite inequality β(3) ≥ 1/4 by Theorem 3, so only the universal upper bound remains to decide the equality conjecture.",
+      "nonvacuity": "Theorem 3 supplies an infinite eligible set and density one quarter, so the supremum is taken over a nonempty bounded family.",
+      "quantifiers": "The supremum is over lower densities of eligible sets, and an upper bound on it is equivalent to the same bound on every member density.",
+      "scope_and_credit": "Theorem 3 on page 3 and its proof through page 4 belong to LeSaulnier and Vijay. Their equality conjecture on page 4 is the β conjunct of the paired assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6b05ca18bb2fcbbb33cae91beb0388d7059511c8d738b6be72708f16384edd9e",
+  "repository": "lean4human/L4H-20261209-165128-9D91-LeSaulnierVijayBeta3LowerDensity",
+  "reviewer_operation": "site-review-QP3jophtQNTPZPKgEecBnxHC5bSWbcMsPu2Tvfuyl4M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page 3 definitions fix the positive domain, permutation, subsequence condition, prefix lower density and its supremum β(3). Theorem 3 supplies β(3) ≥ 1/4. The page 4 β-conjunct therefore asks exactly for the registered universal upper bound, with finite sets automatic by their zero lower density. The adjacent α equality and the partition problem have distinct statements. The frozen README and Target cover every condition needed for the β conjecture.",
+  "source_digest": "540e96a7ce2b2a398c073f8cf07ebb44571e4c3c4ede584e43a3d3c28a19d09b",
+  "target_id": "proposition"
+}
