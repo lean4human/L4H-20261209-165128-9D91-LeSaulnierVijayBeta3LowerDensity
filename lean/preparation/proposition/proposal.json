@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S$ be a subset of the positive integers",
+      "id": "positive_domain",
+      "lean_fragment": "∀ T : Set ℕ, 0 ∉ T →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\underline d(S)=\\liminf_{n\\to\\infty}\\frac{|S\\cap[1,n]|}{n}$$",
+      "id": "lower_density",
+      "lean_fragment": "Filter.liminf (fun n : ℕ => ((T ∩ Set.Icc 1 n).ncard : ℝ) / n) Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an infinite $S$, a permutation is an injective sequence $(\\pi(i))_{i\\in\\mathbb{N}}$ with range exactly $S$.",
+      "id": "enumeration",
+      "lean_fragment": "∃ π : ℕ → ℕ, Function.Injective π ∧ Set.range π = T ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all indices $i<j<k$ it must satisfy $\\pi(i)+\\pi(k)\\ne 2\\pi(j)$. This condition covers progressions with either sign of the common difference.",
+      "id": "ordered_progression",
+      "lean_fragment": "∀ i j k : ℕ, i < j → j < k → π i + π k ≠ 2 * π j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\underline d(S)\\le \\tfrac14$ for every 3-free set $S$?",
+      "id": "universal_upper_bound",
+      "lean_fragment": "∀ T : Set ℕ, 0 ∉ T → LeSaulnierVijayBeta3.ThreeFree T →\n    LeSaulnierVijayBeta3.lowerDensity T ≤ 1 / 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paper defines $\\beta(3)$ as the supremum of these lower densities. Theorem 3 gives $\\beta(3)\\ge \\tfrac14$, so the proposed upper bound is equivalent to the conjecture $\\beta(3)=\\tfrac14$.",
+      "id": "supremum_and_theorem_3",
+      "lean_fragment": "LeSaulnierVijayBeta3.lowerDensity T ≤ 1 / 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a8f42f28ec28997596e3afbc3a29994098e36581",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the proposed upper bound using a permutation of the entire infinite set and the real limit inferior of its prefix densities. Theorem 3 supplies the other inequality needed for the paper’s equality conjecture.",
+      "credit": "Timothy D. LeSaulnier and Sujith Vijay proved the lower bound in Theorem 3 and proposed the equality on page 4 of arXiv:1004.1740v1. TrureTuring contributors supplied the later formal refutation of the lower-density conjunct.",
+      "motivation": "The conjecture asks for the sharp upper bound on the lower density of a 3-free set. The paper connects these density extremals to the Erdős and Graham question about partitioning the positive integers into two 3-free sets.",
+      "statement": "Let $S$ be a subset of the positive integers and write\n\n$$\\underline d(S)=\\liminf_{n\\to\\infty}\\frac{|S\\cap[1,n]|}{n}$$\n\nfor its lower density, with $n$ ranging over positive integers. Call $S$ 3-free if it admits a permutation in which no three-term arithmetic progression appears as a subsequence. Is $\\underline d(S)\\le \\tfrac14$ for every 3-free set $S$?\n\nThe paper defines $\\beta(3)$ as the supremum of these lower densities. Theorem 3 gives $\\beta(3)\\ge \\tfrac14$, so the proposed upper bound is equivalent to the conjecture $\\beta(3)=\\tfrac14$.",
+      "title": "LeSaulnier–Vijay conjecture on the lower density β(3) of 3-free sets"
+    },
+    "zh": {
+      "contribution": "Lean 用覆盖整个无限集的排列及其前缀密度的实数下极限，表述论文猜想的上界方向。定理 3 已给出等式所需的另一方向。",
+      "credit": "Timothy D. LeSaulnier 和 Sujith Vijay 在 arXiv:1004.1740v1 的定理 3 给出下界，并在第 4 页提出等式猜想。TrureTuring 贡献者随后形式化否证了其中的下密度子猜想。",
+      "motivation": "作者问四分之一是否是 3-自由集下密度的最优上界。论文把这些密度极值与 Erdős 和 Graham 关于正整数能否划分为两个 3-自由集的问题联系起来。",
+      "statement": "设 $S$ 是正整数集的子集，其下密度为\n\n$$\\underline d(S)=\\liminf_{n\\to\\infty}\\frac{|S\\cap[1,n]|}{n}$$\n\n其中 $n$ 取正整数。若 $S$ 存在一种排列，使任何三项等差数列均不作为子序列出现，则称 $S$ 为 3-自由集。是否每个 3-自由集 $S$ 都满足 $\\underline d(S)\\le \\tfrac14$？\n\n原文以 $\\beta(3)$ 表示这些下密度的上确界。定理 3 已给出 $\\beta(3)\\ge \\tfrac14$，因此待判定的上界等价于猜想 $\\beta(3)=\\tfrac14$。",
+      "title": "LeSaulnier–Vijay 关于 3-自由集下密度 β(3) 的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165128-9D91-LeSaulnierVijayBeta3LowerDensity",
+  "review_scope": {
+    "boundary_cases": "Indexing from zero shifts the paper’s sequence by one position and preserves order. The term at n=0 has no effect at atTop. Finite sets have lower density zero, so the conjectured upper bound on finite cases is automatic.",
+    "correspondence": {
+      "conclusion": "Every eligible set has lower density at most 1/4, so the supremum of these densities is at most 1/4. Theorem 3 gives the matching inequality in the other direction.",
+      "correspondence": "The positivity condition is 0 ∉ T, the exact permutation and index test are ThreeFree T, and lowerDensity T is the real liminf of the ratios on Set.Icc 1 n. The target compares this density to 1/4.",
+      "definitions": "A set is 3-free if a permutation of it avoids every ordered three-term arithmetic progression as a subsequence. Its lower density is the limit inferior of the ratios of its inclusive positive prefix counts.",
+      "hypotheses": "The set lies in the positive integers. For an infinite set, the avoidance witness is a single injective natural-indexed enumeration with exact range that satisfies the disequality at all ordered triples of indices.",
+      "reviewer": "site-review-QP3jophtQNTPZPKgEecBnxHC5bSWbcMsPu2Tvfuyl4M",
+      "scope": "This is the β(3) conjunct of the final paragraph. The α(3) conjecture concerns upper density, and the two-set partition question concerns a simultaneous covering of the positive integers.",
+      "source_statement": "Theorem 3 and its preceding definitions on page 3 fix β(3). The final paragraph on page 4 conjectures β(3)=1/4 as one of two density equalities."
+    },
+    "dependencies": "The target uses Mathlib sets, natural cardinality of finite prefixes, real arithmetic and Filter.liminf. Theorem 3 is the source dependency for equivalence with the equality. The later TrureTuring refutation is cited separately.",
+    "domains": "The set and permutation values are natural numbers, with 0 excluded by the set hypothesis. The indices are natural numbers. Prefix counts are coerced to real numbers before division and the limit inferior.",
+    "nonvacuity": "The infinite set in the proof of Theorem 3 has an avoiding permutation and lower density 1/4. It establishes that the condition is satisfiable and makes the quarter-density threshold substantive.",
+    "preparer": "site-publication-a8f42f28ec28997596e3afbc3a29994098e36581",
+    "reviewer": "site-review-QP3jophtQNTPZPKgEecBnxHC5bSWbcMsPu2Tvfuyl4M",
+    "source_sha256": "540e96a7ce2b2a398c073f8cf07ebb44571e4c3c4ede584e43a3d3c28a19d09b",
+    "target_digest": "b01b1b46d4ace0047d4288ed9b637b84d83ab0ec159f403b0b2660771a1c132c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Timothy D. LeSaulnier",
+      "Sujith Vijay"
+    ],
+    "locator": "arXiv:1004.1740v1, p. 4, final paragraph before References, the β(3) = 1/4 conjunct. Page 3 defines β(3) and states Theorem 3. arXiv:1004.1740v1，第 4 页参考文献之前最后一段中的 β(3) = 1/4 子猜想。第 3 页定义 β(3) 并陈述定理 3。",
+    "path": "README.md",
+    "prior_credit": "LeSaulnier and Vijay prove the lower bound 1/4 for β(3) in Theorem 3 and conjecture equality on p. 4. The cited TrureTuring declaration refutes the conjecture with a 3-free set of lower density at least 4/15.",
+    "revision": "a8f42f28ec28997596e3afbc3a29994098e36581",
+    "sha256": "540e96a7ce2b2a398c073f8cf07ebb44571e4c3c4ede584e43a3d3c28a19d09b"
+  },
+  "source_digest": "540e96a7ce2b2a398c073f8cf07ebb44571e4c3c4ede584e43a3d3c28a19d09b",
+  "sources": {
+    "README.md": {
+      "sha256": "540e96a7ce2b2a398c073f8cf07ebb44571e4c3c4ede584e43a3d3c28a19d09b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- An injective enumeration of the whole set avoids three-term arithmetic progressions. -/\ndef LeSaulnierVijayBeta3.ThreeFree (T : Set ℕ) : Prop :=\n  ∃ π : ℕ → ℕ, Function.Injective π ∧ Set.range π = T ∧\n    ∀ i j k : ℕ, i < j → j < k → π i + π k ≠ 2 * π j\n\n/-- The lower density of a set of positive integers, computed on [1,n]. -/\nnoncomputable def LeSaulnierVijayBeta3.lowerDensity (T : Set ℕ) : ℝ :=\n  Filter.liminf (fun n : ℕ => ((T ∩ Set.Icc 1 n).ncard : ℝ) / n) Filter.atTop\n\n/-- The upper bound in the LeSaulnier–Vijay conjecture that β(3) = 1/4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ T : Set ℕ, 0 ∉ T → LeSaulnierVijayBeta3.ThreeFree T →\n    LeSaulnierVijayBeta3.lowerDensity T ≤ 1 / 4\n",
+    "state": "preparing",
+    "target_digest": "b01b1b46d4ace0047d4288ed9b637b84d83ab0ec159f403b0b2660771a1c132c"
+  },
+  "target_id": "proposition"
+}
